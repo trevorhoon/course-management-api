@@ -1,0 +1,70 @@
+### List students (with pagination & sorting)
+GET http://localhost:8080/api/students?page=0&size=5&sort=lastName,asc
+
+### Get a single student
+GET http://localhost:8080/api/students/1
+
+### Create a new student
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{
+  "firstName": "Nyi",
+  "lastName": "Linn",
+  "email": "nyi.linn@university.edu",
+  "major": "Computer Science"
+}
+
+### Update a student
+PUT http://localhost:8080/api/students/1
+Content-Type: application/json
+
+{
+  "firstName": "Aung",
+  "lastName": "Kyaw",
+  "email": "aung.kyaw@university.edu",
+  "major": "Software Engineering"
+}
+
+### List courses (with optional search + pagination)
+GET http://localhost:8080/api/courses?search=Spring&page=0&size=10&sort=code,asc
+
+### Create a new course
+POST http://localhost:8080/api/courses
+Content-Type: application/json
+
+{
+  "code": "CS310",
+  "title": "Algorithms and Data Structures",
+  "description": "Trees, graphs, dynamic programming, and complexity analysis.",
+  "credits": 4,
+  "maxCapacity": 40,
+  "instructor": "Dr. Hla"
+}
+
+### Enroll a student in a course
+POST http://localhost:8080/api/enrollments
+Content-Type: application/json
+
+{
+  "studentId": 2,
+  "courseId": 1
+}
+
+### Update enrollment status and grade
+PATCH http://localhost:8080/api/enrollments/1
+Content-Type: application/json
+
+{
+  "status": "COMPLETED",
+  "grade": "A"
+}
+
+### List all enrollments for a student
+GET http://localhost:8080/api/students/1/enrollments
+
+### List all enrollments for a course
+GET http://localhost:8080/api/courses/2/enrollments
+
+### Delete an enrollment
+DELETE http://localhost:8080/api/enrollments/1
