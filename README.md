@@ -4,7 +4,7 @@ A Java & Spring Boot backend service for managing students, university courses, 
 
 ## Tech Stack
 - **Java 25** (records, modern Java syntax)
-- **Spring Boot 4.2.1** (Spring Web MVC, Spring Data JPA, Jakarta Bean Validation)
+- **Spring Boot 4.2.1** (Spring Web MVC, Spring Data JPA, Jakarta Bean Validation, Spring Boot Actuator)
 - **H2 Database** (embedded SQL database with built-in web console, easily swappable to PostgreSQL)
 - **Maven Wrapper** (`mvnw` / `mvnw.cmd`)
 - **JUnit 5 & MockMvc** for integration testing
@@ -42,6 +42,11 @@ Open `http://localhost:8080/h2-console` in your browser and connect with:
 - **Password**: *(leave empty)*
 
 ## API Endpoints
+
+### Health Check
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/actuator/health` | Application health status (`{"status":"UP"}`) |
 
 ### Students
 | Method | Endpoint | Description |

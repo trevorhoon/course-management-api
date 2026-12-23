@@ -1,3 +1,6 @@
+### Health check (Spring Boot Actuator)
+GET http://localhost:8080/actuator/health
+
 ### List students (with pagination & sorting)
 GET http://localhost:8080/api/students?page=0&size=5&sort=lastName,asc
 
